@@ -68,4 +68,22 @@
     <string name="signal_good">Good</string>
     <string name="signal_fair">Fair</string>
     <string name="signal_weak">Weak</string>
+    <string name="welcome_title">Welcome to Wi-Fi Mapper</string>
+    <string name="welcome_subtitle">Map your Wi-Fi coverage in 3D just by walking around—no tapping spots or typing scores.</string>
+    <string name="welcome_feat_1_title">Automatic 3D Signal Mapping</string>
+    <string name="welcome_feat_1_desc">Start near your router and walk normally. Steps, compass, and live RSSI build a smooth 3D elevation map automatically.</string>
+    <string name="welcome_feat_2_title">100% Offline &amp; Private</string>
+    <string name="welcome_feat_2_desc">No INTERNET permission and zero cloud uploads. Every map, reading, and PDF stays strictly on your phone.</string>
+    <string name="welcome_feat_3_title">4-Page PDFs &amp; Vector Exports</string>
+    <string name="welcome_feat_3_desc">Revisit saved 3D maps in History, inspect 4-page PDF reports in-app, or export clean PNG, JPG, SVG, PDF, and CSV files.</string>
+    <string name="welcome_get_started">Get Started</string>
+    <string name="welcome_back_to_settings">Back to Settings</string>
+    <string name="about_app_title">About Wi-Fi Mapper</string>
+    <string name="about_app_home_summary">Offline 3D Wi-Fi signal mapper using on-device step and heading sensors. Stand near your router, start a run, and walk your space.</string>
+    <string name="about_app_version_label">Version</string>
+    <string name="about_app_id_label">App ID</string>
+    <string name="about_app_mode_label">Privacy</string>
+    <string name="about_app_mode_value">100% Offline (No Internet)</string>
+    <string name="preview_welcome_button">Preview Welcome Screen</string>
+    <string name="preview_welcome_hint">Revisit the first-launch introduction anytime.</string>
 </resources>

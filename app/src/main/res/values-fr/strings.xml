@@ -68,4 +68,22 @@
     <string name="signal_good">Bon</string>
     <string name="signal_fair">Moyen</string>
     <string name="signal_weak">Faible</string>
+    <string name="welcome_title">Bienvenue dans Cartographe Wi-Fi</string>
+    <string name="welcome_subtitle">Cartographiez votre signal Wi-Fi en 3D simplement en marchant — sans toucher l\'écran ni saisir de valeurs.</string>
+    <string name="welcome_feat_1_title">Cartographie 3D automatique</string>
+    <string name="welcome_feat_1_desc">Démarrez près du routeur et marchez normalement. Vos pas, la boussole et le RSSI créent un relief 3D fluide.</string>
+    <string name="welcome_feat_2_title">100 % hors ligne et privé</string>
+    <string name="welcome_feat_2_desc">Aucune permission INTERNET et aucun envoi réseau. Toutes vos cartes, mesures et PDF restent sur votre téléphone.</string>
+    <string name="welcome_feat_3_title">PDF 4 pages et exports vectoriels</string>
+    <string name="welcome_feat_3_desc">Retrouvez vos cartes 3D dans l\'Historique, consultez les PDF dans l\'app et exportez en PNG, JPG, SVG, PDF ou CSV.</string>
+    <string name="welcome_get_started">Commencer</string>
+    <string name="welcome_back_to_settings">Retour aux paramètres</string>
+    <string name="about_app_title">À propos de Cartographe Wi-Fi</string>
+    <string name="about_app_home_summary">Cartographe Wi-Fi 3D hors ligne utilisant les capteurs de pas et d\'orientation. Placez-vous près du routeur, démarrez et marchez.</string>
+    <string name="about_app_version_label">Version</string>
+    <string name="about_app_id_label">Identifiant</string>
+    <string name="about_app_mode_label">Confidentialité</string>
+    <string name="about_app_mode_value">100 % hors ligne (Sans Internet)</string>
+    <string name="preview_welcome_button">Revoir l\'écran de bienvenue</string>
+    <string name="preview_welcome_hint">Affichez à nouveau l\'introduction de démarrage à tout moment.</string>
 </resources>

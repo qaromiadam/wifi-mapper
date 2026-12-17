@@ -28,6 +28,7 @@ class SettingsRepository(private val context: Context) {
         val ACCENT_COLOR = stringPreferencesKey("accent_color")
         val USER_HEIGHT = floatPreferencesKey("user_height_meters")
         val DEMO_SEEDED = booleanPreferencesKey("demo_seeded")
+        val WELCOME_SEEN = booleanPreferencesKey("welcome_seen")
     }
 
     val settingsFlow: Flow<UserSettings> = context.settingsDataStore.data.map { prefs ->
@@ -61,5 +62,13 @@ class SettingsRepository(private val context: Context) {
 
     suspend fun markDemoSeeded() {
         context.settingsDataStore.edit { it[Keys.DEMO_SEEDED] = true }
+    }
+
+    suspend fun isWelcomeSeen(): Boolean {
+        return context.settingsDataStore.data.first()[Keys.WELCOME_SEEN] ?: false
+    }
+
+    suspend fun markWelcomeSeen() {
+        context.settingsDataStore.edit { it[Keys.WELCOME_SEEN] = true }
     }
 }

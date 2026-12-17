@@ -125,13 +125,6 @@ fun HomeScreen(
                             )
                         }
                     }
-
-                    FrostedIconButton(
-                        onClick = { viewModel.navigateTo(Screen.Settings) },
-                        testTag = "home_settings_icon"
-                    ) {
-                        IconSettings(size = 22.dp, tint = colors.textPrimary)
-                    }
                 }
             }
 
@@ -372,13 +365,42 @@ fun HomeScreen(
                 }
             }
 
-            Text(
-                text = strings.offlineNotice,
-                style = MaterialTheme.typography.bodySmall,
-                color = colors.textSecondary.copy(alpha = 0.75f),
-                textAlign = TextAlign.Center,
-                modifier = Modifier.padding(top = 8.dp)
-            )
+            // Always-visible App Info summary card
+            FrostedCard(modifier = Modifier.fillMaxWidth(), cornerRadius = 16.dp) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = strings.aboutAppTitle,
+                            style = MaterialTheme.typography.titleSmall,
+                            color = colors.textPrimary
+                        )
+                        Text(
+                            text = "v1.0",
+                            style = MaterialTheme.typography.labelSmall.copy(fontFamily = JetBrainsMonoFontFamily),
+                            color = colors.accentStart
+                        )
+                    }
+                    Text(
+                        text = strings.aboutAppHomeSummary,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = colors.textSecondary
+                    )
+                    Text(
+                        text = strings.offlineNotice,
+                        style = MaterialTheme.typography.labelSmall,
+                        color = SignalStrongest
+                    )
+                }
+            }
         }
     }
 }

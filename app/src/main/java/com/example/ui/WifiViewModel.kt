@@ -31,6 +31,7 @@ import kotlin.math.sin
 import kotlin.math.sqrt
 
 sealed class Screen {
+    data class Welcome(val isPreview: Boolean = false) : Screen()
     data object Home : Screen()
     data object Mapping : Screen()
     data object History : Screen()
@@ -53,6 +54,9 @@ class WifiViewModel(application: Application) : AndroidViewModel(application) {
 
     private val _currentScreen = MutableStateFlow<Screen>(Screen.Home)
     val currentScreen: StateFlow<Screen> = _currentScreen.asStateFlow()
+
+    private val _isInitialRouteReady = MutableStateFlow(false)
+    val isInitialRouteReady: StateFlow<Boolean> = _isInitialRouteReady.asStateFlow()
 
     private val _isMappingActive = MutableStateFlow(false)
     val isMappingActive: StateFlow<Boolean> = _isMappingActive.asStateFlow()
@@ -87,6 +91,15 @@ class WifiViewModel(application: Application) : AndroidViewModel(application) {
                 }
                 delay(1000L)
             }
+        }
+
+        // Show Welcome screen only on first launch
+        viewModelScope.launch {
+            val seen = withContext(Dispatchers.IO) { settingsRepo.isWelcomeSeen() }
+            if (!seen) {
+                _currentScreen.value = Screen.Welcome(isPreview = false)
+            }
+            _isInitialRouteReady.value = true
         }
 
         // Seed realistic demo runs once on very first launch
@@ -225,8 +238,20 @@ class WifiViewModel(application: Application) : AndroidViewModel(application) {
         _currentScreen.value = screen
     }
 
+    fun completeWelcome() {
+        viewModelScope.launch {
+            withContext(Dispatchers.IO) { settingsRepo.markWelcomeSeen() }
+            _currentScreen.value = Screen.Home
+        }
+    }
+
+    fun openWelcomePreview() {
+        _currentScreen.value = Screen.Welcome(isPreview = true)
+    }
+
     fun navigateBack() {
-        when (_currentScreen.value) {
+        when (val screen = _currentScreen.value) {
+            is Screen.Welcome -> if (screen.isPreview) _currentScreen.value = Screen.Settings
             is Screen.SessionDetail -> _currentScreen.value = Screen.History
             is Screen.Mapping -> stopMapping()
             is Screen.History, is Screen.Settings -> _currentScreen.value = Screen.Home

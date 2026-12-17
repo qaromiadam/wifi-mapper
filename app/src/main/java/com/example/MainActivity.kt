@@ -45,6 +45,7 @@ import com.example.ui.screens.HomeScreen
 import com.example.ui.screens.MappingScreen
 import com.example.ui.screens.SessionDetailScreen
 import com.example.ui.screens.SettingsScreen
+import com.example.ui.screens.WelcomeScreen
 import com.example.ui.theme.LocalWifiColors
 import com.example.ui.theme.MyApplicationTheme
 
@@ -97,6 +98,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             val settings by viewModel.userSettings.collectAsStateWithLifecycle()
             val currentScreen by viewModel.currentScreen.collectAsStateWithLifecycle()
+            val isInitialRouteReady by viewModel.isInitialRouteReady.collectAsStateWithLifecycle()
             val toastMessage by viewModel.toastMessage.collectAsStateWithLifecycle()
 
             // Dynamically keep system status & nav bar icons visible in BOTH Dark and Light mode
@@ -119,27 +121,33 @@ class MainActivity : ComponentActivity() {
 
                 TiledWifiBackground {
                     Box(modifier = Modifier.fillMaxSize()) {
-                        AnimatedContent(
-                            targetState = currentScreen,
-                            transitionSpec = {
-                                (fadeIn(tween(animMs)) + slideInVertically(tween(animMs)) { it / 28 })
-                                    .togetherWith(fadeOut(tween(animMs)))
-                            },
-                            label = "screenTransition"
-                        ) { screen ->
-                            when (screen) {
-                                is Screen.Home -> HomeScreen(
-                                    viewModel = viewModel,
-                                    hasPermissions = hasRequiredPermissions,
-                                    onRequestPermissions = { requestMissingPermissions() }
-                                )
-                                is Screen.Mapping -> MappingScreen(viewModel = viewModel)
-                                is Screen.History -> HistoryScreen(viewModel = viewModel)
-                                is Screen.SessionDetail -> SessionDetailScreen(
-                                    sessionId = screen.sessionId,
-                                    viewModel = viewModel
-                                )
-                                is Screen.Settings -> SettingsScreen(viewModel = viewModel)
+                        if (isInitialRouteReady) {
+                            AnimatedContent(
+                                targetState = currentScreen,
+                                transitionSpec = {
+                                    (fadeIn(tween(animMs)) + slideInVertically(tween(animMs)) { it / 28 })
+                                        .togetherWith(fadeOut(tween(animMs)))
+                                },
+                                label = "screenTransition"
+                            ) { screen ->
+                                when (screen) {
+                                    is Screen.Welcome -> WelcomeScreen(
+                                        viewModel = viewModel,
+                                        isPreview = screen.isPreview
+                                    )
+                                    is Screen.Home -> HomeScreen(
+                                        viewModel = viewModel,
+                                        hasPermissions = hasRequiredPermissions,
+                                        onRequestPermissions = { requestMissingPermissions() }
+                                    )
+                                    is Screen.Mapping -> MappingScreen(viewModel = viewModel)
+                                    is Screen.History -> HistoryScreen(viewModel = viewModel)
+                                    is Screen.SessionDetail -> SessionDetailScreen(
+                                        sessionId = screen.sessionId,
+                                        viewModel = viewModel
+                                    )
+                                    is Screen.Settings -> SettingsScreen(viewModel = viewModel)
+                                }
                             }
                         }
 

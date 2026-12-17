@@ -77,7 +77,25 @@ data class AppStrings(
     val signalExcellent: String,
     val signalGood: String,
     val signalFair: String,
-    val signalWeak: String
+    val signalWeak: String,
+    val welcomeTitle: String,
+    val welcomeSubtitle: String,
+    val welcomeFeat1Title: String,
+    val welcomeFeat1Desc: String,
+    val welcomeFeat2Title: String,
+    val welcomeFeat2Desc: String,
+    val welcomeFeat3Title: String,
+    val welcomeFeat3Desc: String,
+    val welcomeGetStarted: String,
+    val welcomeBackToSettings: String,
+    val aboutAppTitle: String,
+    val aboutAppHomeSummary: String,
+    val aboutAppVersionLabel: String,
+    val aboutAppIdLabel: String,
+    val aboutAppModeLabel: String,
+    val aboutAppModeValue: String,
+    val previewWelcomeButton: String,
+    val previewWelcomeHint: String
 ) {
     companion object {
         /**
@@ -159,7 +177,25 @@ data class AppStrings(
                 signalExcellent = res.getString(R.string.signal_excellent),
                 signalGood = res.getString(R.string.signal_good),
                 signalFair = res.getString(R.string.signal_fair),
-                signalWeak = res.getString(R.string.signal_weak)
+                signalWeak = res.getString(R.string.signal_weak),
+                welcomeTitle = res.getString(R.string.welcome_title),
+                welcomeSubtitle = res.getString(R.string.welcome_subtitle),
+                welcomeFeat1Title = res.getString(R.string.welcome_feat_1_title),
+                welcomeFeat1Desc = res.getString(R.string.welcome_feat_1_desc),
+                welcomeFeat2Title = res.getString(R.string.welcome_feat_2_title),
+                welcomeFeat2Desc = res.getString(R.string.welcome_feat_2_desc),
+                welcomeFeat3Title = res.getString(R.string.welcome_feat_3_title),
+                welcomeFeat3Desc = res.getString(R.string.welcome_feat_3_desc),
+                welcomeGetStarted = res.getString(R.string.welcome_get_started),
+                welcomeBackToSettings = res.getString(R.string.welcome_back_to_settings),
+                aboutAppTitle = res.getString(R.string.about_app_title),
+                aboutAppHomeSummary = res.getString(R.string.about_app_home_summary),
+                aboutAppVersionLabel = res.getString(R.string.about_app_version_label),
+                aboutAppIdLabel = res.getString(R.string.about_app_id_label),
+                aboutAppModeLabel = res.getString(R.string.about_app_mode_label),
+                aboutAppModeValue = res.getString(R.string.about_app_mode_value),
+                previewWelcomeButton = res.getString(R.string.preview_welcome_button),
+                previewWelcomeHint = res.getString(R.string.preview_welcome_hint)
             )
         }
     }

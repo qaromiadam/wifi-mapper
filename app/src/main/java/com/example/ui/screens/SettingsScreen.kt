@@ -32,7 +32,9 @@ import com.example.ui.components.CustomToggleSwitch
 import com.example.ui.components.CustomValueSlider
 import com.example.ui.components.FrostedCard
 import com.example.ui.components.FrostedIconButton
+import com.example.ui.components.GradientActionButton
 import com.example.ui.components.IconChevronLeft
+import com.example.ui.components.IconPlay
 import com.example.ui.theme.*
 import java.util.Locale
 
@@ -300,16 +302,74 @@ fun SettingsScreen(viewModel: WifiViewModel) {
                 }
             }
 
-            // Offline confirmation note
-            FrostedCard(modifier = Modifier.fillMaxWidth(), cornerRadius = 14.dp) {
-                Text(
-                    text = strings.offlineNotice,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = colors.textSecondary,
-                    modifier = Modifier.padding(16.dp)
-                )
+            // 5. About App Info + Preview Welcome Screen (always available in Settings)
+            FrostedCard(modifier = Modifier.fillMaxWidth()) {
+                Column(
+                    modifier = Modifier.padding(18.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    Text(
+                        text = strings.aboutAppTitle,
+                        style = MaterialTheme.typography.titleMedium,
+                        color = colors.textPrimary
+                    )
+                    Text(
+                        text = strings.aboutAppHomeSummary,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = colors.textSecondary
+                    )
+
+                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        AboutInfoRow(label = strings.aboutAppVersionLabel, value = "1.0")
+                        AboutInfoRow(label = strings.aboutAppIdLabel, value = "com.Wifi.Mapper")
+                        AboutInfoRow(label = strings.aboutAppModeLabel, value = strings.aboutAppModeValue)
+                    }
+
+                    Text(
+                        text = strings.offlineNotice,
+                        style = MaterialTheme.typography.labelSmall,
+                        color = SignalStrongest
+                    )
+
+                    Spacer(modifier = Modifier.height(2.dp))
+
+                    Text(
+                        text = strings.previewWelcomeHint,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = colors.textSecondary
+                    )
+
+                    GradientActionButton(
+                        text = strings.previewWelcomeButton,
+                        onClick = { viewModel.openWelcomePreview() },
+                        modifier = Modifier.fillMaxWidth(),
+                        testTag = "preview_welcome_button",
+                        icon = { IconPlay(size = 18.dp, tint = Color.White) }
+                    )
+                }
             }
         }
+    }
+}
+
+@Composable
+private fun AboutInfoRow(label: String, value: String) {
+    val colors = LocalWifiColors.current
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text(
+            text = label,
+            style = MaterialTheme.typography.labelMedium,
+            color = colors.textSecondary
+        )
+        Text(
+            text = value,
+            style = MaterialTheme.typography.labelMedium.copy(fontFamily = JetBrainsMonoFontFamily),
+            color = colors.textPrimary
+        )
     }
 }
 
