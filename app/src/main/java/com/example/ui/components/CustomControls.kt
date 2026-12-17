@@ -1,6 +1,7 @@
 package com.example.ui.components
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.Crossfade
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
@@ -38,14 +39,19 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.FilterQuality
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.imageResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
+import com.example.R
 import com.example.engine.HeightMapBuilder
 import com.example.ui.theme.LocalAppStrings
 import com.example.ui.theme.LocalWifiColors
@@ -56,9 +62,9 @@ import com.example.ui.theme.SignalWeak
 import com.example.ui.theme.SignalWeakest
 
 /**
- * Fixed tiled custom vector Wi-Fi icon background pattern.
- * Dark theme: black background with faint white custom Wi-Fi vector icons.
- * Light theme: white background with faint black custom Wi-Fi vector icons.
+ * Adaptive full-screen pattern background using the custom dark/light PNG assets.
+ * Automatically rescales proportionally to any screen aspect ratio (phones, foldables, tablets,
+ * portrait & landscape) with seamless repeated tiling and smooth theme crossfade.
  */
 @Composable
 fun TiledWifiBackground(
@@ -66,47 +72,47 @@ fun TiledWifiBackground(
     content: @Composable BoxScope.() -> Unit
 ) {
     val colors = LocalWifiColors.current
+    val animMs = if (colors.animationsEnabled) 280 else 0
+    val darkTile = ImageBitmap.imageResource(id = R.drawable.bg_pattern_dark)
+    val lightTile = ImageBitmap.imageResource(id = R.drawable.bg_pattern_light)
+
     Box(
         modifier = modifier
             .fillMaxSize()
             .background(colors.background)
     ) {
-        Canvas(modifier = Modifier.fillMaxSize()) {
-            val step = 64.dp.toPx()
-            val iconSize = 20.dp.toPx()
-            val strokePx = 1.6.dp.toPx()
-            val stroke = Stroke(width = strokePx, cap = StrokeCap.Round)
-            val tint = colors.patternTint
+        Crossfade(
+            targetState = colors.isDark,
+            animationSpec = tween(animMs),
+            modifier = Modifier.fillMaxSize(),
+            label = "backgroundThemeFade"
+        ) { isDarkMode ->
+            val tile = if (isDarkMode) darkTile else lightTile
 
-            val cols = (size.width / step).toInt() + 2
-            val rows = (size.height / step).toInt() + 2
+            Canvas(modifier = Modifier.fillMaxSize()) {
+                val w = size.width
+                val h = size.height
+                if (w <= 0f || h <= 0f || tile.width <= 0 || tile.height <= 0) return@Canvas
 
-            for (r in 0..rows) {
-                val xOffset = if (r % 2 == 1) step * 0.5f else 0f
-                for (c in 0..cols) {
-                    val cx = c * step + xOffset
-                    val cy = r * step
-                    val angle = ((r * 7 + c * 13) % 5 - 2) * 14f
+                // Automatically scale square tile proportionally to screen size & aspect ratio
+                // and tile seamlessly edge-to-edge with zero distortion or GPU shader issues.
+                val shortSide = minOf(w, h)
+                val aspectRatio = maxOf(w, h) / shortSide.coerceAtLeast(1f)
+                val tilePx = (shortSide * (0.95f + (aspectRatio - 1f).coerceIn(0f, 1.2f) * 0.1f))
+                    .toInt()
+                    .coerceIn(480, 1440)
 
-                    rotate(degrees = angle, pivot = Offset(cx, cy)) {
-                        val s1 = iconSize
-                        val s2 = iconSize * 0.62f
-                        drawArc(
-                            color = tint, startAngle = 225f, sweepAngle = 90f,
-                            useCenter = false, style = stroke,
-                            topLeft = Offset(cx - s1 / 2f, cy - s1 / 2f),
-                            size = Size(s1, s1)
-                        )
-                        drawArc(
-                            color = tint, startAngle = 225f, sweepAngle = 90f,
-                            useCenter = false, style = stroke,
-                            topLeft = Offset(cx - s2 / 2f, cy - s2 / 2f + iconSize * 0.14f),
-                            size = Size(s2, s2)
-                        )
-                        drawCircle(
-                            color = tint,
-                            radius = strokePx * 0.9f,
-                            center = Offset(cx, cy + iconSize * 0.28f)
+                val cols = (w / tilePx).toInt() + 2
+                val rows = (h / tilePx).toInt() + 2
+                val dstSize = IntSize(tilePx, tilePx)
+
+                for (r in 0 until rows) {
+                    for (c in 0 until cols) {
+                        drawImage(
+                            image = tile,
+                            dstOffset = IntOffset(c * tilePx, r * tilePx),
+                            dstSize = dstSize,
+                            filterQuality = FilterQuality.Medium
                         )
                     }
                 }

@@ -136,7 +136,7 @@ fun Wifi3DMapCanvas(
                                     val cam = currentCamera
                                     latestOnCameraChange(
                                         cam.copy(
-                                            yawDeg = (cam.yawDeg + delta.x * 0.45f) % 360f,
+                                            yawDeg = (cam.yawDeg - delta.x * 0.45f) % 360f,
                                             pitchDeg = (cam.pitchDeg + delta.y * 0.34f).coerceIn(14f, 82f)
                                         )
                                     )

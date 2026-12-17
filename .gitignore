@@ -22,3 +22,5 @@ debug.keystore
 .aistudio/
 .build-outputs/
 public/
+__pycache__/
+*.pyc

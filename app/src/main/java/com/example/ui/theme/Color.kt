@@ -2,18 +2,18 @@ package com.example.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-// Dark theme (Obsidian Black with Deep Ocean accents)
-val OceanDarkBg = Color(0xFF05070B)
+// Dark theme (Deep Charcoal Slate with Ocean accents)
+val OceanDarkBg = Color(0xFF0B141A)
 val OceanDarkSurface = Color(0xFF0E1628)
 val OceanDarkCardFill = Color(0xCC0F172A) // Frosted translucent panel
 val OceanDarkBorder = Color(0xFF1E293B)
 val OceanDarkTextPrimary = Color(0xFFF8FAFC)
 val OceanDarkTextSecondary = Color(0xFF94A3B8)
 
-// Light theme (Pure White with Frost panels)
-val OceanLightBg = Color(0xFFFFFFFF)
+// Light theme (Warm Parchment with Frost panels)
+val OceanLightBg = Color(0xFFEFEAE2)
 val OceanLightSurface = Color(0xFFFFFFFF)
-val OceanLightCardFill = Color(0xE6FFFFFF) // Frosted translucent panel
+val OceanLightCardFill = Color(0xEBFFFFFF) // Frosted translucent panel
 val OceanLightBorder = Color(0xFFE2E8F0)
 val OceanLightTextPrimary = Color(0xFF0F172A)
 val OceanLightTextSecondary = Color(0xFF475569)
