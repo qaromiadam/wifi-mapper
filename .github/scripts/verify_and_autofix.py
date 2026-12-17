@@ -31,7 +31,7 @@ FORBIDDEN_PERMISSIONS = [
 
 
 def log_autofix(reason: str) -> None:
-    print(f"failed this step fixes bug autonomosly... ({reason})", flush=True)
+    print(f"Failed this step, fixing bug autonomously... ({reason})", flush=True)
 
 
 def check_and_fix_manifest() -> None:

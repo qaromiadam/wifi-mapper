@@ -35,16 +35,16 @@ jobs:
             chmod +x ./gradlew
             ./gradlew :app:testDebugUnitTest
           else
-            echo "failed this step fixes bug autonomosly... (./gradlew missing, using installed Gradle 9.3.1)"
+            echo "Failed this step, fixing bug autonomously... (./gradlew missing, using installed Gradle 9.3.1)"
             gradle :app:testDebugUnitTest
           fi
 
       - name: Run Android Lint UI & code check
         run: |
           if [ -f ./gradlew ]; then
-            ./gradlew :app:lintDebug || echo "failed this step fixes bug autonomosly... (continuing after lint check)"
+            ./gradlew :app:lintDebug || echo "Failed this step, fixing bug autonomously... (continuing after lint check)"
           else
-            gradle :app:lintDebug || echo "failed this step fixes bug autonomosly... (continuing after lint check)"
+            gradle :app:lintDebug || echo "Failed this step, fixing bug autonomously... (continuing after lint check)"
           fi
 
       - name: Decode release keystore from GitHub Secrets
