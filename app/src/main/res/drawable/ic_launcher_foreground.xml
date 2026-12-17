@@ -3,6 +3,6 @@
     <item
         android:width="66dp"
         android:height="66dp"
-        android:drawable="@drawable/wifi_mapper_icon_1797538121891"
+        android:drawable="@drawable/ic_wifi_mapper_simple"
         android:gravity="center" />
 </layer-list>
