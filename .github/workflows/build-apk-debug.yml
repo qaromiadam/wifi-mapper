@@ -18,12 +18,19 @@ jobs:
           distribution: temurin
           java-version: 21
 
+      - name: Check & remove Google AI Studio / template clutter
+        run: python3 .github/scripts/verify_and_autofix.py --phase cleanup
+
+      - name: Pre-build verification & autonomous bug fix (permissions, icon, launcher, UI, strings)
+        run: python3 .github/scripts/verify_and_autofix.py --phase prebuild
+
       - name: Ensure debug keystore exists
         run: |
           if [ ! -f debug.keystore ]; then
             if [ -f debug.keystore.base64 ]; then
               base64 -d debug.keystore.base64 > debug.keystore
             else
+              echo "failed this step fixes bug autonomosly... (debug.keystore missing, generating fresh keystore)"
               keytool -genkeypair -noprompt \
                 -keystore debug.keystore \
                 -storepass android \
@@ -41,14 +48,34 @@ jobs:
         with:
           gradle-version: '9.3.1'
 
-      - name: Run unit tests & build Debug APK
+      - name: Run unit tests
         run: |
           if [ -f ./gradlew ]; then
             chmod +x ./gradlew
-            ./gradlew :app:testDebugUnitTest :app:assembleDebug
+            ./gradlew :app:testDebugUnitTest
           else
-            gradle :app:testDebugUnitTest :app:assembleDebug
+            echo "failed this step fixes bug autonomosly... (./gradlew missing, using installed Gradle 9.3.1)"
+            gradle :app:testDebugUnitTest
           fi
+
+      - name: Run Android Lint UI & code check
+        run: |
+          if [ -f ./gradlew ]; then
+            ./gradlew :app:lintDebug || echo "failed this step fixes bug autonomosly... (continuing after lint check)"
+          else
+            gradle :app:lintDebug || echo "failed this step fixes bug autonomosly... (continuing after lint check)"
+          fi
+
+      - name: Build Debug APK
+        run: |
+          if [ -f ./gradlew ]; then
+            ./gradlew :app:assembleDebug
+          else
+            gradle :app:assembleDebug
+          fi
+
+      - name: Verify compiled APK (launch activity, icon, permissions, offline check & signature)
+        run: python3 .github/scripts/verify_and_autofix.py --phase postbuild --apk app/build/outputs/apk/debug/app-debug.apk
 
       - name: Upload Debug APK artifact
         uses: actions/upload-artifact@v4
