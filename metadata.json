@@ -1,0 +1,6 @@
+{
+  "name": "Wi-Fi Mapper",
+  "description": "3D Wi-Fi signal strength mapper and multi-format exporter",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
